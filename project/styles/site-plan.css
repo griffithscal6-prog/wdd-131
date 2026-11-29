@@ -1,0 +1,49 @@
+/* Styles for the planning documents only. The application itself uses base.css. */
+:root {
+  --primary-color: #7A1414;
+  --secondary-color: #D4AF37;
+  --accent1-color: #2F3E46;
+  --accent2-color: #F5F1E6;
+  --heading-font: Arial, Helvetica, sans-serif;
+  --paragraph-font: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  max-width: 1180px; margin: 0 auto; padding: 1.25rem;
+  background: #fff; color: var(--accent1-color);
+  font: 16px/1.65 var(--paragraph-font);
+}
+header { padding: 2rem 1.5rem; text-align: center; color: #fff; background: var(--primary-color); border-bottom: 7px solid var(--secondary-color); border-radius: 8px; }
+header h1, header h2 { color: #fff; margin: .25rem 0; }
+header h1 { font-size: clamp(1.65rem, 4vw, 2.4rem); }
+header h2 { font-size: 1.05rem; font-weight: 400; }
+main { padding: 1.25rem 0; }
+h1, h2, h3, h4 { color: var(--primary-color); line-height: 1.25; }
+h2 { margin-top: 2rem; padding-bottom: .45rem; border-bottom: 2px solid var(--secondary-color); }
+h3 { margin-top: 1.5rem; }
+p { margin: .6rem 0 1rem; }
+a { color: var(--primary-color); overflow-wrap: anywhere; }
+hr { border: 0; border-top: 2px solid var(--accent1-color); margin: 2rem 0; }
+.logo { display: block; width: min(100%, 440px); height: auto; margin: 1.25rem auto; }
+.callout { background: var(--accent2-color); border-left: 5px solid var(--secondary-color); padding: 1rem 1.25rem; border-radius: 4px; }
+.palette { width: 100%; border-collapse: collapse; margin: 1rem 0; table-layout: fixed; }
+.palette th, .palette td { border: 1px solid #b6b6b6; padding: .7rem; text-align: center; }
+.palette th { background: var(--accent1-color); color: #fff; }
+.palette td { height: 3.3rem; font-weight: 700; }
+.primary { background: var(--primary-color); color: #fff; }
+.secondary { background: var(--secondary-color); color: #171717; }
+.accent1 { background: var(--accent1-color); color: #fff; }
+.accent2 { background: var(--accent2-color); color: #222; }
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+table.data th, table.data td { border: 1px solid #c8c8c8; text-align: left; vertical-align: top; padding: .75rem; }
+table.data th { background: var(--accent1-color); color: white; }
+figure { margin: 1.25rem 0 2rem; padding: .75rem; background: var(--accent2-color); border: 1px solid #ded7c8; border-radius: 8px; }
+figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #c7c7c7; }
+figcaption { padding: .5rem .25rem 0; font-size: .92rem; }
+.wireframe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.wireframe-grid figure { margin: 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f4f4; border: 1px solid #ddd; border-left: 5px solid var(--primary-color); padding: 1rem; border-radius: 6px; font: .94rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+footer { margin-top: 2rem; padding: 1rem; text-align: center; background: var(--accent1-color); color: #fff; border-radius: 6px; }
+@media (max-width: 700px) { body { padding: .65rem; } .wireframe-grid { grid-template-columns: 1fr; } .palette { font-size: .8rem; } }
