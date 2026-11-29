@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Plan | D&amp;D 5.5e Character Builder</title>
+  <link rel="stylesheet" href="styles/site-plan.css">
+</head>
+<body>
+<header>
+  <h1>D&amp;D 5.5e Character Builder</h1>
+  <h2>Project Site Plan</h2>
+  <h2>Calvin Griffiths | WDD 131-03</h2>
+</header>
+<main>
+  <section>
+    <h2>Overview</h2>
+    <h3>Purpose</h3>
+    <p>The purpose of this website is to help players create a first-level Dungeons &amp; Dragons 5.5e character through a guided, step-by-step process. Users choose a class, species, and background, generate ability scores with the 4d6-drop-lowest method, and review the completed character on a summary page.</p>
+    <h3>Audience</h3>
+    <p>The intended audience is new and experienced Dungeons &amp; Dragons players who want an organized way to make a first-level character. The guided sequence is especially useful for newer players who would like the character choices and resulting details gathered in one place.</p>
+    <h3>Dynamic Elements</h3>
+    <p>JavaScript fetches the character reference information from a JSON file and dynamically creates the class, species, and background cards. It records selections in a character object and saves that object in Local Storage between pages. The species page conditionally displays an option modal when a species requires another choice. The abilities page rolls four six-sided dice, drops the lowest roll, totals the other three, assigns the total to an unused ability, and calculates the ability modifier. The summary page finds the selected records in the JSON data and dynamically displays the character's details, scores, traits, features, benefits, and proficiencies.</p>
+  </section>
+
+  <section>
+    <h2>Site Map</h2>
+    <p>The main character-creation path follows the order shown below. A shared navigation menu also links directly to all six pages.</p>
+    <figure><img src="wireframes/site-map.svg" alt="Site map showing Home leading through Classes, Species, Backgrounds, Abilities, and Summary"><figcaption>Figure 1. Page flow for the character creation process.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Branding</h2>
+    <h3>Website Logo</h3>
+    <img class="logo" src="images/Project-Logo.png" alt="Dungeons and Dragons 5.5e Character Builder logo">
+    <p>The logo is displayed at the top of each page and identifies the application as a D&amp;D character-building tool.</p>
+  </section>
+
+  <section>
+    <h2>Style Guide</h2>
+    <h3>Color Palette</h3>
+    <p>Palette URL: <a href="https://coolors.co/7a1414-d4af37-2f3e46-f5f1e6" target="_blank" rel="noopener">https://coolors.co/7a1414-d4af37-2f3e46-f5f1e6</a></p>
+    <table class="palette">
+      <thead><tr><th>Primary</th><th>Secondary</th><th>Accent 1</th><th>Accent 2</th></tr></thead>
+      <tbody><tr><td class="primary">#7A1414</td><td class="secondary">#D4AF37</td><td class="accent1">#2F3E46</td><td class="accent2">#F5F1E6</td></tr></tbody>
+    </table>
+    <h3>Typography</h3>
+    <p><strong>Font family:</strong> Arial, Helvetica, sans-serif. The completed website uses this system sans-serif font stack for both headings and body text. Headings use the primary maroon color on the light page background; text uses the dark slate color for readability.</p>
+    <h3>Application Layout and Styling</h3>
+    <ul>
+      <li><strong>Header:</strong> Maroon background, centered logo and title, with a gold bottom border.</li>
+      <li><strong>Navigation:</strong> Dark slate background with centered white links. Hovered links change to the gold accent color.</li>
+      <li><strong>Page background:</strong> Warm off-white (#F5F1E6), with a centered main content area and a maximum width of 1400 pixels.</li>
+      <li><strong>Selection cards:</strong> White backgrounds, gold borders, rounded corners, padding, and a subtle shadow. Cards lift slightly when hovered.</li>
+      <li><strong>Buttons:</strong> Maroon with white bold text; hover state changes to gold with dark text.</li>
+      <li><strong>Footer:</strong> Dark slate background with centered white text.</li>
+    </ul>
+    <h3>Responsive Layout</h3>
+    <p>The finished stylesheet changes the selection-card grid from four columns to three columns at widths of 1100 pixels or less, two columns at 800 pixels or less, and one column at 600 pixels or less. The main heading also becomes smaller at the narrowest breakpoint. This makes the card content adapt to smaller screens. The current stylesheet uses these breakpoints to adjust a desktop-sized starting grid; it is responsive, but its CSS is not written as a strictly mobile-first sequence.</p>
+  </section>
+
+  <section>
+    <h2>Content and Page Plan</h2>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Page</th><th>Content</th><th>Main interaction / result</th></tr></thead>
+        <tbody>
+          <tr><td>Home (<code>index.html</code>)</td><td>Logo, application title, character creation introduction, how-it-works steps, and feature list.</td><td>The Begin Character Creation link opens the class selection page.</td></tr>
+          <tr><td>Classes (<code>classes.html</code>)</td><td>Available class choices loaded from the JSON file.</td><td>Selecting a class saves its ID and opens the species page. The data file contains 12 classes.</td></tr>
+          <tr><td>Species (<code>species.html</code>)</td><td>Available species and their traits, loaded from the JSON file.</td><td>Selecting a species saves its ID. Some species open a modal for an additional option. The data file contains 10 species and 5 option sets.</td></tr>
+          <tr><td>Backgrounds (<code>backgrounds.html</code>)</td><td>Background name, origin feat, skill proficiencies, and tool proficiency.</td><td>Selecting a background saves its ID and opens the abilities page. The data file contains 16 backgrounds.</td></tr>
+          <tr><td>Abilities (<code>abilities.html</code>)</td><td>Current dice roll, generated score, six ability choices, and assigned ability scores.</td><td>Four d6 are rolled and the lowest is removed. Each score is assigned once. The Continue button becomes available after all six scores are assigned.</td></tr>
+          <tr><td>Summary (<code>summary.html</code>)</td><td>Selected character information, ability scores and modifiers, species traits, class features, background benefits, and proficiencies.</td><td>Create Another Character clears the saved character and returns to the home page.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Application Flow</h2>
+    <p>The application is organized around a guided selection process. Character data is saved after each selection, so it can be restored on the next page. The summary is produced from the saved character and the JSON reference information.</p>
+    <ol>
+      <li>Home → Begin Character Creation</li>
+      <li>Choose a class → save selection → Species</li>
+      <li>Choose a species → choose an additional option when required → Backgrounds</li>
+      <li>Choose a background → save selection → Abilities</li>
+      <li>Roll and assign six ability scores → Summary</li>
+      <li>Review character → optionally create another character</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Pseudocode</h2>
+    <pre>START
+Load the character data from the JSON file when a page needs it.
+Load the saved character from Local Storage.
+
+Display the home page.
+When the user starts character creation:
+    Display the available classes.
+    Save the selected class and open the species page.
+
+Display the available species and traits.
+When a species is selected:
+    Save the species.
+    If the species has an additional option set:
+        Display the option modal.
+        Save the selected option and its category.
+    Open the background page.
+
+Display the available backgrounds and their benefits.
+When a background is selected:
+    Save the background and open the abilities page.
+
+Repeat until all six abilities are assigned:
+    Roll four six-sided dice.
+    Remove the lowest die and add the other three.
+    Display the dice and total.
+    Let the user assign the total to an ability without a score.
+    Calculate the modifier with floor((score - 10) / 2).
+    Save the updated character.
+
+When all ability scores are assigned:
+    Enable the Continue button.
+    Save the character and open the summary page.
+
+Display the selected class, species, background, ability scores,
+traits, class features, background benefits, and proficiencies.
+When the user chooses Create Another Character:
+    Remove the saved character and return to the home page.
+END</pre>
+  </section>
+
+  <section>
+    <h2>Wireframes</h2>
+    <p>These wireframes show the page structure used by the completed application. The desktop wireframes are included as layout references; the CSS adjusts the selection-card grid for narrower screen sizes.</p>
+    <div class="wireframe-grid">
+      <figure><img src="wireframes/wf-home.svg" alt="Home page wireframe"><figcaption>Home page</figcaption></figure>
+      <figure><img src="wireframes/wf-classes.svg" alt="Class selection wireframe"><figcaption>Class selection</figcaption></figure>
+      <figure><img src="wireframes/wf-species.svg" alt="Species selection wireframe"><figcaption>Species selection and optional choice modal</figcaption></figure>
+      <figure><img src="wireframes/wf-backgrounds.svg" alt="Background selection wireframe"><figcaption>Background selection</figcaption></figure>
+      <figure><img src="wireframes/wf-abilities.svg" alt="Ability assignment wireframe"><figcaption>Ability score assignment</figcaption></figure>
+      <figure><img src="wireframes/wf-summary.svg" alt="Character summary wireframe"><figcaption>Character summary</figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer>Calvin Griffiths | WDD 131-03 | D&amp;D 5.5e Character Builder</footer>
+</body>
+</html>
