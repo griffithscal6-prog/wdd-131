@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Choose a Species | D&D 5.5e Character Builder</title>
+
+    <link rel="stylesheet"
+          href="styles/base.css">
+
+    <script src="scripts/character.js" defer></script>
+    <script src="scripts/storage.js" defer></script>
+    <script src="scripts/dataLoader.js" defer></script>
+    <script src="scripts/species.js" defer></script>
+
+</head>
+
+<body>
+
+    <header>
+
+        <img
+            src="images/Project-Logo.png"
+            alt="D&D 5.5e Character Builder Logo"
+            id="logo"
+        >
+
+        <h1>D&D 5.5e Character Builder</h1>
+
+        <nav>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes.html">Classes</a></li>
+                <li><a href="species.html">Species</a></li>
+                <li><a href="backgrounds.html">Backgrounds</a></li>
+                <li><a href="abilities.html">Abilities</a></li>
+                <li><a href="summary.html">Summary</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h2>Select a Species</h2>
+
+        <p>
+
+            Choose the species for your character.
+
+        </p>
+
+        <section id="speciesContainer"
+        class="card-container"
+        >
+
+            <!-- JavaScript will generate the species cards here -->
+
+        </section>
+    
+    </main>
+
+
+    <!-- Option Set Modal -->
+
+    <div id="optionModal" class="modal">
+
+        <div class="modal-content">
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <div id="modalOptions"
+                class="modal-options">
+            </div>
+
+            <button
+                id="cancelModalButton"
+                type="button">
+
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <p>
+
+            &copy; 2026 Calvin Griffiths |
+            WDD 131 Final Project
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
